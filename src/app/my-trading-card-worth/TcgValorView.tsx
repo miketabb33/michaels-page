@@ -113,7 +113,7 @@ const TcgValorView = () => {
           <Tag key={tag}>{tag}</Tag>
         ))}
       </TagRow>
-      <LinkButton href="https://tcgvalor.com/collection/1" target="_blank" rel="noopener">
+      <LinkButton href="https://tcgvalor.com/collection/ezO5jBGt" target="_blank" rel="noopener">
         View my collection
       </LinkButton>
 

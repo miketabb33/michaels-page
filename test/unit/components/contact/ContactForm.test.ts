@@ -7,6 +7,8 @@ jest.mock('../../../../src/network/contactClient')
 
 const SEND_CONTACT_MESSAGE = sendContactMessage as jest.Mock
 
+beforeEach(jest.clearAllMocks)
+
 describe('Use Contact Form', () => {
   const fillOutForm = (result: ReturnType<typeof useContactForm>) => {
     act(() => result.nameInput.bind.onChange({ target: { value: 'NAME' } } as ChangeEvent<HTMLInputElement>))
@@ -42,5 +44,20 @@ describe('Use Contact Form', () => {
 
     act(() => result.current.onSubmit())
     await waitFor(() => expect(result.current.status).toEqual('error'))
+  })
+
+  it('should fake success without sending when the honeypot field is filled', () => {
+    const { result } = renderHook(() => useContactForm())
+    fillOutForm(result.current)
+    act(() => result.current.honeypot.onChange({ target: { value: 'BOT_VALUE' } } as ChangeEvent<HTMLInputElement>))
+
+    act(() => result.current.onSubmit())
+
+    expect(SEND_CONTACT_MESSAGE).not.toHaveBeenCalled()
+    expect(result.current.status).toEqual('success')
+    expect(result.current.nameInput.value).toEqual('')
+    expect(result.current.emailInput.value).toEqual('')
+    expect(result.current.messageInput.value).toEqual('')
+    expect(result.current.honeypot.value).toEqual('')
   })
 })
