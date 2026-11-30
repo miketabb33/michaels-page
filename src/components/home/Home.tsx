@@ -1,7 +1,8 @@
+'use client'
+
 import React from 'react'
-import { useRequest } from '../../network/useRequest'
-import { ArticleMeta, fetchArticleManifest } from '../../network/articleClient'
-import ArticlesList, { ArticleListSkeleton } from '../article/ArticlesList'
+import { ArticleMeta, sortArticlesByNewest } from '../../network/articleClient'
+import ArticlesList from '../article/ArticlesList'
 import styled from 'styled-components'
 import HomeHero from './HomeHero'
 import HomeTestimonial from './HomeTestimonial'
@@ -26,7 +27,7 @@ const ArticlesHeader = styled.div`
 `
 
 const Eyebrow = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.13em;
@@ -35,7 +36,7 @@ const Eyebrow = styled.span`
 `
 
 const SectionTitle = styled.h2`
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
   font-size: 2.8rem;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -43,9 +44,11 @@ const SectionTitle = styled.h2`
   margin: 0;
 `
 
-const Home = () => {
-  const { showArticles, showLoading, articles } = useInHome()
+type HomeProps = {
+  articles: ArticleMeta[]
+}
 
+const Home = ({ articles }: HomeProps) => {
   return (
     <PageWrap>
       <HomeHero />
@@ -56,24 +59,9 @@ const Home = () => {
         <Eyebrow>Writing</Eyebrow>
         <SectionTitle>Articles</SectionTitle>
       </ArticlesHeader>
-      {showLoading && <ArticleListSkeleton count={6} />}
-      {showArticles && <ArticlesList articles={articles} />}
+      <ArticlesList articles={sortArticlesByNewest(articles)} />
     </PageWrap>
   )
-}
-
-export const useInHome = () => {
-  const { data: articles, isLoading } = useRequest<ArticleMeta[]>({ request: fetchArticleManifest })
-
-  const byNewestDate = (a: ArticleMeta, b: ArticleMeta) => {
-    return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime()
-  }
-
-  return {
-    articles: articles?.sort(byNewestDate) ?? [],
-    showArticles: !isLoading && !!articles,
-    showLoading: isLoading,
-  }
 }
 
 export default Home

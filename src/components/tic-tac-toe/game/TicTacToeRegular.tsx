@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import AnnouncementTTT, { announcementTextTTT } from './AnnouncementTTT'
 import BoardTTT, { useWithBoardTTT } from './BoardTTT'

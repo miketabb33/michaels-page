@@ -16,7 +16,7 @@ export const EVENT_MOCK: Event = {
   composedPath: function (): EventTarget[] {
     throw new Error('Function not implemented.')
   },
-  initEvent: function (type: string, bubbles?: boolean | undefined, cancelable?: boolean | undefined): void {
+  initEvent: function (type: string, bubbles?: boolean, cancelable?: boolean): void {
     throw new Error('Function not implemented.')
   },
   preventDefault: function (): void {},

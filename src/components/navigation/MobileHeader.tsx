@@ -52,7 +52,7 @@ const HamburgerButton = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.3rem;
   font-weight: 400;
   letter-spacing: 0.05em;

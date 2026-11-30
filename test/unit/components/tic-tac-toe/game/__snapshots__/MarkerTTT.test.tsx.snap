@@ -1,12 +1,12 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Marker TTT should match snapshot for O 1`] = `
 <DocumentFragment>
   <div
-    class="sc-guDLRT fFPSgt"
+    class="sc-gtstiM leBpgu"
   >
     <svg
-      class="sc-beySbM gDCLnZ"
+      class="sc-bdnzsD eHYEJJ"
       fill="none"
       height="131"
       viewBox="0 0 131 131"
@@ -28,10 +28,10 @@ exports[`Marker TTT should match snapshot for O 1`] = `
 exports[`Marker TTT should match snapshot for X 1`] = `
 <DocumentFragment>
   <div
-    class="sc-dmyDGi eFWgFx"
+    class="sc-dlnkXd gDriNh"
   >
     <svg
-      class="sc-beySbM gDCLnZ"
+      class="sc-bdnzsD eHYEJJ"
       fill="none"
       height="131"
       viewBox="0 0 131 131"

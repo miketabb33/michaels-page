@@ -17,7 +17,7 @@ const Popup = forwardRef(({ children, isShowing, closeHandlerEffect }: PopupProp
 Popup.displayName = 'Popup'
 
 export type UsePopupBind = {
-  ref?: React.RefObject<HTMLDivElement> | undefined
+  ref?: React.RefObject<HTMLDivElement | null>
   isShowing: boolean
   closeHandlerEffect: UseEffectType
 }

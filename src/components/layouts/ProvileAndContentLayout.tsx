@@ -1,3 +1,5 @@
+'use client'
+
 import styled from 'styled-components'
 import { ChildrenProp } from '../../types/ChildrenProp'
 import React from 'react'

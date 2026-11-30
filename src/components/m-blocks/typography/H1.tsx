@@ -12,7 +12,7 @@ const H1 = styled.h1.withConfig({
   shouldForwardProp: (prop) => !['ignoreDarkMode'].includes(prop),
 })<H1Props>`
   ${({ theme, $spacing, $lineLimit }) => css`
-    font-family: 'Bricolage Grotesque', sans-serif;
+    font-family: var(--font-bricolage), sans-serif;
     font-size: 3rem;
     line-height: 1.2;
     font-weight: 700;

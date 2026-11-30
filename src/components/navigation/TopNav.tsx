@@ -90,7 +90,7 @@ const MobileMenuBtn = styled.button`
   border-radius: 0.6rem;
   height: 3.4rem;
   padding: 0 1.4rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.3rem;
   font-weight: 400;
   cursor: pointer;
@@ -131,7 +131,7 @@ const MobileThemeRow = styled.button`
   border-top: 1px solid ${({ theme }) => theme.color.secondaryDark};
   margin-top: 0.4rem;
   background: transparent;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.2rem;
   color: ${({ theme }) => theme.color.text};
   opacity: 0.35;
@@ -140,6 +140,22 @@ const MobileThemeRow = styled.button`
 
   &:hover {
     opacity: 0.6;
+  }
+`
+
+const ShowInLightTheme = styled.span`
+  display: contents;
+
+  html[data-theme='dark'] & {
+    display: none;
+  }
+`
+
+const ShowInDarkTheme = styled.span`
+  display: none;
+
+  html[data-theme='dark'] & {
+    display: contents;
   }
 `
 
@@ -182,9 +198,8 @@ type TopNavProps = {
 }
 
 const TopNav = ({ navConfig }: TopNavProps) => {
-  const { toggleTheme, themeButtonText } = useNavigationTheme()
+  const { toggleTheme } = useNavigationTheme()
   const popup = usePopup()
-  const isDark = themeButtonText === 'Light'
 
   return (
     <NavContainer>
@@ -196,7 +211,12 @@ const TopNav = ({ navConfig }: TopNavProps) => {
         <NavActions>
           <DesktopThemeBtn>
             <ThemeIconBtn onClick={toggleTheme} aria-label="Toggle theme">
-              {isDark ? <SunIcon /> : <MoonIcon />}
+              <ShowInDarkTheme>
+                <SunIcon />
+              </ShowInDarkTheme>
+              <ShowInLightTheme>
+                <MoonIcon />
+              </ShowInLightTheme>
             </ThemeIconBtn>
           </DesktopThemeBtn>
           <MobileMenuBtn onClick={popup.click}>Menu</MobileMenuBtn>
@@ -206,8 +226,16 @@ const TopNav = ({ navConfig }: TopNavProps) => {
         <MobileMenuDropdown>
           <NavigationMenu navConfig={navConfig} />
           <MobileThemeRow onClick={toggleTheme} aria-label="Toggle theme">
-            <ThemeIconBtn as="span">{isDark ? <SunIcon /> : <MoonIcon />}</ThemeIconBtn>
-            {isDark ? 'Light mode' : 'Dark mode'}
+            <ThemeIconBtn as="span">
+              <ShowInDarkTheme>
+                <SunIcon />
+              </ShowInDarkTheme>
+              <ShowInLightTheme>
+                <MoonIcon />
+              </ShowInLightTheme>
+            </ThemeIconBtn>
+            <ShowInDarkTheme>Light mode</ShowInDarkTheme>
+            <ShowInLightTheme>Dark mode</ShowInLightTheme>
           </MobileThemeRow>
         </MobileMenuDropdown>
       </Popup>

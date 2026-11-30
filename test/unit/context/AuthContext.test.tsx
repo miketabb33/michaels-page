@@ -20,7 +20,7 @@ describe('Use Auth Provider', () => {
     const { result } = renderHook(useAuthProvider)
     act(result.current.loadUser)
     expect(result.current.user.id).toEqual(USER_ID)
-    expect(GET_ITEM).toBeCalledWith('user-id')
+    expect(GET_ITEM).toHaveBeenCalledWith('user-id')
     expect(INIT_ANALYTICS).toHaveBeenCalled()
   })
   it("should create id and local storage when id doesn't exists", () => {
@@ -28,7 +28,7 @@ describe('Use Auth Provider', () => {
     const { result } = renderHook(useAuthProvider)
     act(result.current.loadUser)
     expect(result.current.user.id.length).toEqual(36)
-    expect(SET_ITEM).toBeCalledWith('user-id', result.current.user.id)
+    expect(SET_ITEM).toHaveBeenCalledWith('user-id', result.current.user.id)
     expect(INIT_ANALYTICS).toHaveBeenCalled()
   })
 })

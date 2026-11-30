@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import TimeInputTTT, { useWithTimeInputTTT } from './TimeInputTTT'
 import AnnouncementTTT, { announcementTextTTT } from './AnnouncementTTT'

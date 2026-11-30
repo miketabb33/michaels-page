@@ -1,7 +1,8 @@
 import { ReactElement } from 'react'
-import ShallowRenderer from 'react-test-renderer/shallow'
+
+type FunctionComponentLike = (props: unknown) => ReactElement | null
 
 export const shallowRenderer = (component: ReactElement) => {
-  const renderer = ShallowRenderer.createRenderer()
-  return renderer.render(component)
+  if (typeof component.type !== 'function') return component
+  return (component.type as FunctionComponentLike)(component.props)
 }

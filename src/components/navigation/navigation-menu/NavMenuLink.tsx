@@ -9,7 +9,7 @@ const Container = styled(RouterLink)<{ $selected: boolean }>`
   padding: 0.7rem 1.2rem;
   white-space: nowrap;
   text-decoration: none;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.35rem;
   font-weight: 400;
   letter-spacing: 0.01em;

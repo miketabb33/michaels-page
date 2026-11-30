@@ -27,7 +27,7 @@ const TopRow = styled.div`
 `
 
 const Eyebrow = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.13em;
@@ -36,7 +36,7 @@ const Eyebrow = styled.span`
 `
 
 const QuoteText = styled.p`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.6rem;
   line-height: 1.8;
   color: ${({ theme }) => theme.color.text};
@@ -61,14 +61,14 @@ const Dot = styled.div`
 `
 
 const ClientName = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.3rem;
   font-weight: 500;
   color: ${({ theme }) => theme.color.accent};
 `
 
 const ClientRole = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.2rem;
   color: ${({ theme }) => theme.color.text};
   opacity: 0.35;

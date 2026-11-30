@@ -48,7 +48,7 @@ const TextContent = styled.div`
 `
 
 const Greeting = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.2rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -57,7 +57,7 @@ const Greeting = styled.span`
 `
 
 const HeroName = styled.h1`
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
   font-size: clamp(3.8rem, 6vw, 6.4rem);
   font-weight: 800;
   line-height: 1;
@@ -67,7 +67,7 @@ const HeroName = styled.h1`
 `
 
 const HeroTitle = styled.p`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.7rem;
   font-weight: 400;
   color: ${({ theme }) => theme.color.text};
@@ -76,7 +76,7 @@ const HeroTitle = styled.p`
 `
 
 const HeroTagline = styled.p`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.65rem;
   line-height: 1.65;
   color: ${({ theme }) => theme.color.text};
@@ -100,7 +100,7 @@ const SocialLink = styled.a`
   border: 1px solid ${({ theme }) => theme.color.secondaryDark};
   border-radius: 0.8rem;
   text-decoration: none;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.3rem;
   font-weight: 400;
   color: ${({ theme }) => theme.color.text};
@@ -142,10 +142,6 @@ const HomeHero = () => (
         <SocialLink href="https://github.com/miketabb33" target="_blank" rel="noreferrer">
           <SocialIcon iconName="github" />
           GitHub
-        </SocialLink>
-        <SocialLink href="https://humaniz.io/" target="_blank" rel="noopener">
-          <SocialIcon iconName="humaniz" />
-          Humaniz
         </SocialLink>
         <SocialLink href={`mailto:${MichaelTabb.email}`}>{MichaelTabb.email}</SocialLink>
       </SocialRow>

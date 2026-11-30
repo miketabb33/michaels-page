@@ -30,7 +30,7 @@ describe('Use With Board 3d TTT', () => {
     const { result } = renderHook(() => useWithBoard3dTTT(ON_TURN_END))
 
     expect(USE_WITH_BOARD).toHaveBeenCalledTimes(3)
-    expect(USE_WITH_BOARD).toBeCalledWith(ON_TURN_END)
+    expect(USE_WITH_BOARD).toHaveBeenCalledWith(ON_TURN_END)
     expect(result.current.bind.board1Bind.squareBinds.length).toEqual(1)
     expect(result.current.bind.board2Bind.squareBinds.length).toEqual(1)
     expect(result.current.bind.board3Bind.squareBinds.length).toEqual(1)
@@ -47,7 +47,7 @@ describe('Use With Board 3d TTT', () => {
     IS_FULL.mockReturnValue(true)
     const { result } = renderHook(() => useWithBoard3dTTT(ON_TURN_END))
     expect(result.current.isFull()).toEqual(true)
-    expect(IS_FULL).toBeCalledTimes(3)
+    expect(IS_FULL).toHaveBeenCalledTimes(3)
   })
 
   it('should invoke isFull false', () => {

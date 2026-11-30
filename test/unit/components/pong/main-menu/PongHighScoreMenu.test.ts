@@ -45,7 +45,7 @@ describe('Use PongHigh Score Menu', () => {
     USE_REQUEST.mockImplementationOnce(() => ({ isLoading: true }))
     const { result } = renderHook(() => usePongHighScoreMenu({ onBack: CLICK_BACK }))
     result.current.onBack()
-    expect(CLICK_BACK).toBeCalledTimes(1)
+    expect(CLICK_BACK).toHaveBeenCalledTimes(1)
   })
 })
 

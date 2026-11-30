@@ -29,7 +29,7 @@ beforeEach(jest.clearAllMocks)
 describe('Use Pong Board', () => {
   it('should call use pong with pong config', () => {
     renderHook(() => usePongBoard(PONG_CONFIG_MOCK))
-    expect(USE_PONG).toBeCalledWith({ pongConfig: PONG_CONFIG_MOCK })
+    expect(USE_PONG).toHaveBeenCalledWith({ pongConfig: PONG_CONFIG_MOCK })
   })
   it('should pass score', () => {
     const USE_PONG_SCORE = { ...USE_PONG_RETURN_VALUE, score: 10 }

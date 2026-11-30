@@ -29,7 +29,7 @@ describe('Render 2d Context', () => {
       shape: 'rectangle',
     }
     render2dContext([RENDERABLE_OBJECT], canvas)
-    expect(CLEAR_RECT).toBeCalledWith(0, 0, CLIENT_WIDTH, CLIENT_HEIGHT)
+    expect(CLEAR_RECT).toHaveBeenCalledWith(0, 0, CLIENT_WIDTH, CLIENT_HEIGHT)
   })
   it('should render rectangle', () => {
     const RECTANGLE: RenderableObject = {
@@ -47,7 +47,7 @@ describe('Render 2d Context', () => {
       shape: 'rectangle',
     }
     render2dContext([RECTANGLE], canvas)
-    expect(FILL_RECT).toBeCalledWith(75, 100, 125, 150)
+    expect(FILL_RECT).toHaveBeenCalledWith(75, 100, 125, 150)
   })
   it('should render circle', () => {
     const RECTANGLE: RenderableObject = {
@@ -65,7 +65,7 @@ describe('Render 2d Context', () => {
       shape: 'circle',
     }
     render2dContext([RECTANGLE], canvas)
-    expect(BEGIN_PATH).toBeCalledWith()
+    expect(BEGIN_PATH).toHaveBeenCalledWith()
     expect(ARC).toHaveBeenCalledWith(25, 40, 15, 0, 6.283185307179586)
     expect(FILL).toHaveBeenCalled()
   })
@@ -85,7 +85,7 @@ describe('Render 2d Context', () => {
       shape: 'circle-outline',
     }
     render2dContext([RECTANGLE], canvas)
-    expect(BEGIN_PATH).toBeCalledWith()
+    expect(BEGIN_PATH).toHaveBeenCalledWith()
     expect(ARC).toHaveBeenCalledWith(45, 80, 25, 0, 6.283185307179586)
     expect(STROKE).toHaveBeenCalled()
   })

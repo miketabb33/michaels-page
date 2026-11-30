@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import { MichaelTabb } from '../Profile'
 
 const Name = styled.span`
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
   font-size: 1.6rem;
   font-weight: 700;
   color: #ffffff;
@@ -12,7 +12,7 @@ const Name = styled.span`
 `
 
 const Title = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.15rem;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.45);

@@ -7,9 +7,9 @@ export type EnvConfig = {
   id: 'production' | 'develop'
 }
 
-export const getEnv = (siteEnv: string): EnvConfig => {
+export const getEnv = (siteEnv: string | undefined): EnvConfig => {
   if (siteEnv === 'production') return productionEnv
   else return developEnv
 }
 
-export const ENV: EnvConfig = getEnv(SITE_ENV)
+export const ENV: EnvConfig = getEnv(process.env.NEXT_PUBLIC_SITE_ENV)

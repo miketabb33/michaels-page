@@ -1,22 +1,22 @@
-import { Theme } from '../context/ThemeContext'
+const THEME_COLOR_KEYS = [
+  'splash',
+  'surface',
+  'primaryLight',
+  'primary',
+  'primaryDark',
+  'secondaryLight',
+  'secondary',
+  'secondaryDark',
+  'accent',
+  'text',
+  'hover',
+] as const
 
-export type ThemeColor = {
-  id: Theme
-  splash: string
-  surface: string
-  primaryLight: string
-  primary: string
-  primaryDark: string
-  secondaryLight: string
-  secondary: string
-  secondaryDark: string
-  accent: string
-  text: string
-  hover: string
-}
+export type ThemeColorKey = (typeof THEME_COLOR_KEYS)[number]
+
+export type ThemeColor = Record<ThemeColorKey, string>
 
 export const darkThemeColor: ThemeColor = {
-  id: 'dark',
   splash: '#13131E',
   surface: '#1A1B2E',
   primaryLight: '#A9C1FA',
@@ -31,7 +31,6 @@ export const darkThemeColor: ThemeColor = {
 }
 
 export const lightThemeColor: ThemeColor = {
-  id: 'light',
   splash: '#EEF2F9',
   surface: '#FFFFFF',
   primaryLight: '#6B8FD4',
@@ -44,3 +43,12 @@ export const lightThemeColor: ThemeColor = {
   text: '#1A1B2E',
   hover: 'rgba(61, 89, 161, 0.08)',
 }
+
+const customPropertyName = (key: ThemeColorKey) => `--color-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`
+
+export const themeColorVars: ThemeColor = Object.fromEntries(
+  THEME_COLOR_KEYS.map((key) => [key, `var(${customPropertyName(key)})`])
+) as ThemeColor
+
+export const themeColorCustomProperties = (color: ThemeColor): string =>
+  THEME_COLOR_KEYS.map((key) => `${customPropertyName(key)}: ${color[key]};`).join('\n  ')

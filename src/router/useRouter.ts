@@ -1,24 +1,22 @@
-import { Params, useNavigate, useParams } from 'react-router-dom'
+'use client'
+
+import { usePathname, useRouter as useNextRouter } from 'next/navigation'
 
 export type UseRouterReturn = {
   navigateTo: (path: string) => void
-  useParams: <ParamsOrKey extends string | Record<string, string | undefined> = string>() => Readonly<
-    [ParamsOrKey] extends [string] ? Params<ParamsOrKey> : Partial<ParamsOrKey>
-  >
-  hostname: string
   pathname: string
 }
 
+export const normalizePathname = (pathname: string): string =>
+  pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+
 export const useRouter = (): UseRouterReturn => {
-  const navigate = useNavigate()
+  const router = useNextRouter()
+  const pathname = usePathname()
 
   const navigateTo = (path: string) => {
-    navigate(path)
+    router.push(path)
   }
-  return {
-    navigateTo,
-    useParams,
-    hostname: location.hostname,
-    pathname: location.pathname,
-  }
+
+  return { navigateTo, pathname: normalizePathname(pathname ?? '/') }
 }

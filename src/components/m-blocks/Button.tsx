@@ -9,7 +9,7 @@ const Container = styled.button`
   cursor: pointer;
 
   color: ${({ theme }) => theme.color.text};
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.3rem;
   font-weight: 400;
   letter-spacing: 0.02rem;

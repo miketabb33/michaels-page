@@ -1,6 +1,6 @@
 export const GameRunner = (onFrame: () => void) => {
   const fps60 = 16.666666667
-  let gameClock: NodeJS.Timer | null = null
+  let gameClock: ReturnType<typeof setInterval> | null = null
 
   const start = () => {
     if (gameClock) return

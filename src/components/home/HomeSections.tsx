@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import styled, { css } from 'styled-components'
 import { tabLandAndUp } from '../../styles/Responsive'
@@ -27,7 +29,7 @@ const Section = styled.section<{ $delay: number }>`
 `
 
 const SectionLabel = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -36,7 +38,7 @@ const SectionLabel = styled.span`
 `
 
 const SectionTitle = styled.h2`
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
   font-size: clamp(2.6rem, 4vw, 3.6rem);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -46,7 +48,7 @@ const SectionTitle = styled.h2`
 `
 
 const Body = styled.p`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.65rem;
   line-height: 1.75;
   color: ${({ theme }) => theme.color.text};
@@ -69,7 +71,7 @@ const TagCloud = styled.div`
 
 const Tag = styled.span`
   display: inline-block;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.3rem;
   font-weight: 400;
   padding: 0.5rem 1.2rem;
@@ -100,7 +102,7 @@ const ValueCard = styled.div`
 `
 
 const ValueCardTitle = styled.h4`
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -115,7 +117,7 @@ const ValueItems = styled.div`
 `
 
 const ValueItem = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.25rem;
   color: ${({ theme }) => theme.color.text};
   opacity: 0.65;

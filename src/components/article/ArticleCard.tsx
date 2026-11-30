@@ -25,7 +25,7 @@ const ArticleImage = styled.img`
 
 const DateLabel = styled.span`
   display: block;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.15rem;
   font-weight: 500;
   letter-spacing: 0.06em;

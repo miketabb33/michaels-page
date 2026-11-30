@@ -1,6 +1,6 @@
-import { FlattenSimpleInterpolation, css } from 'styled-components'
+import { RuleSet, css } from 'styled-components'
 
-export const tabPortAndUp = (styles: FlattenSimpleInterpolation) =>
+export const tabPortAndUp = (styles: RuleSet<object>) =>
   // 600px
   css`
     @media only screen and (min-width: 37.5em) {
@@ -8,7 +8,7 @@ export const tabPortAndUp = (styles: FlattenSimpleInterpolation) =>
     }
   `
 
-export const tabLandAndUp = (styles: FlattenSimpleInterpolation) =>
+export const tabLandAndUp = (styles: RuleSet<object>) =>
   // 900px
   css`
     @media only screen and (min-width: 56.25em) {
@@ -16,7 +16,7 @@ export const tabLandAndUp = (styles: FlattenSimpleInterpolation) =>
     }
   `
 
-export const desktopAndUp = (styles: FlattenSimpleInterpolation) =>
+export const desktopAndUp = (styles: RuleSet<object>) =>
   // 1200px
   css`
     @media only screen and (min-width: 75em) {
@@ -24,7 +24,7 @@ export const desktopAndUp = (styles: FlattenSimpleInterpolation) =>
     }
   `
 
-export const bigDesktop = (styles: FlattenSimpleInterpolation) =>
+export const bigDesktop = (styles: RuleSet<object>) =>
   // 1800px
   css`
     @media only screen and (min-width: 112.5em) {
@@ -34,7 +34,7 @@ export const bigDesktop = (styles: FlattenSimpleInterpolation) =>
 
 type DeviceClass = 'tablet-portrait' | 'tablet-landscape' | 'desktop' | 'big-desktop'
 
-const deviceClassMap = new Map<DeviceClass, (styles: FlattenSimpleInterpolation) => FlattenSimpleInterpolation>([
+const deviceClassMap = new Map<DeviceClass, (styles: RuleSet<object>) => RuleSet<object>>([
   ['tablet-portrait', tabPortAndUp],
   ['tablet-landscape', tabLandAndUp],
   ['desktop', desktopAndUp],

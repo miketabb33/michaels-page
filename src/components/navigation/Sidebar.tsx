@@ -62,7 +62,7 @@ const NavSection = styled.ul`
 
 const NavLabel = styled.span`
   display: block;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.12em;

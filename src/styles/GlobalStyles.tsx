@@ -1,7 +1,16 @@
 import { createGlobalStyle, css } from 'styled-components'
 import { tabPortAndUp } from './Responsive'
+import { darkThemeColor, lightThemeColor, themeColorCustomProperties } from './ThemeColor'
 
 const GlobalStyle = createGlobalStyle`
+:root {
+  ${themeColorCustomProperties(lightThemeColor)}
+}
+
+:root[data-theme='dark'] {
+  ${themeColorCustomProperties(darkThemeColor)}
+}
+
 *,
 *::after,
 *::before {
@@ -14,17 +23,12 @@ html, body {
   height: 100%;
 }
 
-#root {
-  min-height: 100%;
-}
-
 html {
   font-size: 50%;
-  font-family: 'DM Sans', 'sans-serif';
+  font-family: var(--font-dm-sans), sans-serif;
   font-weight: 400;
   color: ${({ theme }) => theme.color.text};
   box-sizing: border-box;
-  scroll-behavior: smooth;
 
   ${tabPortAndUp(css`
     font-size: 62.5%;
@@ -35,6 +39,7 @@ body {
   background-color: ${({ theme }) => theme.color.splash};
   font-size: 1.6rem;
   overflow-y: scroll;
+  min-height: 100%;
 }
 
 h1,
@@ -43,7 +48,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+  font-family: var(--font-bricolage), var(--font-dm-sans), sans-serif;
   font-weight: 700;
   color: ${({ theme }) => theme.color.text};
 }

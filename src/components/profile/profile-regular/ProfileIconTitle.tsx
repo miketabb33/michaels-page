@@ -21,7 +21,7 @@ const baseStyle = css`
 `
 
 const Label = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.2rem;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.45);

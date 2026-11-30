@@ -9,7 +9,7 @@ type H3Props = {
 
 const H3 = styled.h3<H3Props>`
   ${({ theme, $spacing, $lineLimit }) => css`
-    font-family: 'Bricolage Grotesque', sans-serif;
+    font-family: var(--font-bricolage), sans-serif;
     font-size: 1.95rem;
     line-height: 1.35;
     font-weight: 700;

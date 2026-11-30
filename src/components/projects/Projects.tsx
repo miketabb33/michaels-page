@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import styled, { css } from 'styled-components'
 import { tabLandAndUp } from '../../styles/Responsive'
@@ -14,7 +16,7 @@ const Header = styled.div`
 `
 
 const Label = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -23,7 +25,7 @@ const Label = styled.span`
 `
 
 const Title = styled.h1`
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
   font-size: clamp(3rem, 5vw, 4.8rem);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -33,7 +35,7 @@ const Title = styled.h1`
 `
 
 const Subtitle = styled.p`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.6rem;
   color: ${({ theme }) => theme.color.text};
   opacity: 0.6;
@@ -78,7 +80,7 @@ const CardTop = styled.div`
 `
 
 const ProjectName = styled.h2`
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -105,7 +107,7 @@ const ExternalIcon = () => (
 )
 
 const Description = styled.p`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.5rem;
   line-height: 1.65;
   color: ${({ theme }) => theme.color.text};
@@ -121,7 +123,7 @@ const TagRow = styled.div`
 `
 
 const Tag = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.15rem;
   padding: 0.3rem 1rem;
   border: 1px solid ${({ theme }) => theme.color.secondaryDark};

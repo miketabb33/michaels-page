@@ -31,3 +31,9 @@ export const fetchArticle = async (path: string): Promise<string> => {
   const response = await fetch(`${articleRepoPath}/articles/${path}`)
   return response.text()
 }
+
+export const findArticleBySlug = (articles: ArticleMeta[], slug: string): ArticleMeta | null =>
+  articles.find((article) => article.slug === slug) ?? null
+
+export const sortArticlesByNewest = (articles: ArticleMeta[]): ArticleMeta[] =>
+  [...articles].sort((a, b) => new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime())

@@ -1,3 +1,5 @@
+'use client'
+
 import React, { createContext, useContext, useEffect, useState } from 'react'
 import { ChildrenProp } from '../../../types/ChildrenProp'
 import { OPlayer, PlayerTTT, XPlayer } from './PlayerTTT'

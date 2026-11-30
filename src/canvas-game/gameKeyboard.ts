@@ -35,12 +35,14 @@ export const gameKeyboardController = () => {
     if (result.isDetectingRight) isPressingRight = false
   }
 
-  const detectKey = (keyboardCode: string) => {
-    const isDKey = keyboardCode === KeyboardCode.KeyD
-    const isArrowRightKey = keyboardCode === KeyboardCode.ArrowRight
+  const isKey = (keyboardCode: string, code: KeyboardCode) => keyboardCode === (code as string)
 
-    const isAKey = keyboardCode === KeyboardCode.KeyA
-    const isArrowLeftKey = keyboardCode === KeyboardCode.ArrowLeft
+  const detectKey = (keyboardCode: string) => {
+    const isDKey = isKey(keyboardCode, KeyboardCode.KeyD)
+    const isArrowRightKey = isKey(keyboardCode, KeyboardCode.ArrowRight)
+
+    const isAKey = isKey(keyboardCode, KeyboardCode.KeyA)
+    const isArrowLeftKey = isKey(keyboardCode, KeyboardCode.ArrowLeft)
 
     const isDetectingLeft = isAKey || isArrowLeftKey
     const isDetectingRight = isDKey || isArrowRightKey

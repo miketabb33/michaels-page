@@ -10,7 +10,7 @@ const LogoLinkElement = styled(RouterLink)`
 `
 
 const Monogram = styled.span`
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
   font-size: 2.2rem;
   font-weight: 800;
   color: ${({ theme }) => theme.color.primary};

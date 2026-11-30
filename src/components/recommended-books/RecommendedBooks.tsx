@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import { PageLayout } from '../m-blocks/Layout'
 import styled, { css } from 'styled-components'
@@ -11,7 +13,7 @@ const Header = styled.div`
 `
 
 const Label = styled.span`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -20,7 +22,7 @@ const Label = styled.span`
 `
 
 const Title = styled.h1`
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
   font-size: clamp(3rem, 5vw, 4.8rem);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -30,7 +32,7 @@ const Title = styled.h1`
 `
 
 const Subtitle = styled.p`
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1.6rem;
   color: ${({ theme }) => theme.color.text};
   opacity: 0.6;
