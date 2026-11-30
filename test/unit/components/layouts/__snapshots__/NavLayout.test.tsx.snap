@@ -21,6 +21,10 @@ exports[`App should match snapshot 1`] = `
           "label": "Projects",
           "linkTo": "/projects",
         },
+        {
+          "label": "Contact",
+          "linkTo": "/contact",
+        },
       ]
     }
   />

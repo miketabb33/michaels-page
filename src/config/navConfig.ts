@@ -11,6 +11,7 @@ export const navConfig = (): NavLinkConfig[] => {
     { linkTo: PATH_VALUES.aboutMe, label: 'Me' },
     { linkTo: PATH_VALUES.recommendedBooks, label: 'Books' },
     { linkTo: PATH_VALUES.projects, label: 'Projects' },
+    { linkTo: PATH_VALUES.contact, label: 'Contact' },
   ]
 
   return config

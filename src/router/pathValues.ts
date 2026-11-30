@@ -15,4 +15,5 @@ export const PATH_VALUES = {
   article: (slug: string) => `/article/${slug}`,
   recommendedBooks: '/recommended-books',
   aboutMe: '/about-me',
+  contact: '/contact',
 }
