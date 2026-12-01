@@ -83,8 +83,8 @@ const steps = [
   },
   {
     step: '03',
-    title: 'You can always see where things are',
-    body: 'You get access to the same task list I work from, so you can check progress whenever you want. No waiting on me for a status update.',
+    title: 'You always know where things stand',
+    body: "You get access to the same task list I work from, so you can check progress whenever you want. We'll also set up regular check-ins on whatever schedule works for you, whether that's weekly or every couple of weeks.",
   },
 ]
 
