@@ -7,7 +7,7 @@ import { pageMetadata } from '../pageMetadata'
 export const metadata: Metadata = pageMetadata({
   title: 'Recommended Books',
   description:
-    'Books recommended by Michael Tabb — on software engineering, agile practices, teamwork, and building great products.',
+    'Books recommended by Michael Tabb on software engineering, agile practices, teamwork, and building great products.',
   path: '/recommended-books',
 })
 

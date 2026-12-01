@@ -2,6 +2,7 @@ import React from 'react'
 import styled, { css } from 'styled-components'
 import { NavLinkConfig } from '../../config/navConfig'
 import { tabLandAndUp } from '../../styles/Responsive'
+import { CALENDLY_URL } from '../../config/externalLinks'
 import LogoLink from './LogoLink'
 import NavigationMenu from './navigation-menu/NavigationMenu'
 import { useNavigationTheme } from './useNavigationTheme'
@@ -78,6 +79,45 @@ const DesktopThemeBtn = styled.div`
   ${tabLandAndUp(css`
     display: block;
   `)}
+`
+
+const BookCallButton = styled.a`
+  display: none;
+  align-items: center;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 0.7rem 1.6rem;
+  background: ${({ theme }) => theme.color.primary};
+  color: ${({ theme }) => theme.color.splash};
+  border-radius: 10rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.15s, transform 0.15s;
+
+  &:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+
+  ${tabLandAndUp(css`
+    display: inline-flex;
+  `)}
+`
+
+const MobileBookCallButton = styled.a`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.6rem 1.6rem 0.2rem;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 0.8rem 1.6rem;
+  background: ${({ theme }) => theme.color.primary};
+  color: ${({ theme }) => theme.color.splash};
+  border-radius: 0.8rem;
+  text-decoration: none;
 `
 
 const MobileMenuBtn = styled.button`
@@ -209,6 +249,9 @@ const TopNav = ({ navConfig }: TopNavProps) => {
           <NavigationMenu navConfig={navConfig} />
         </DesktopLinks>
         <NavActions>
+          <BookCallButton href={CALENDLY_URL} target="_blank" rel="noreferrer">
+            Book a Call
+          </BookCallButton>
           <DesktopThemeBtn>
             <ThemeIconBtn onClick={toggleTheme} aria-label="Toggle theme">
               <ShowInDarkTheme>
@@ -225,6 +268,9 @@ const TopNav = ({ navConfig }: TopNavProps) => {
       <Popup {...popup.bind}>
         <MobileMenuDropdown>
           <NavigationMenu navConfig={navConfig} />
+          <MobileBookCallButton href={CALENDLY_URL} target="_blank" rel="noreferrer">
+            Book a Call
+          </MobileBookCallButton>
           <MobileThemeRow onClick={toggleTheme} aria-label="Toggle theme">
             <ThemeIconBtn as="span">
               <ShowInDarkTheme>

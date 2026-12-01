@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
 import Providers from './providers'
 import { DEFAULT_THEME, themeInitScript } from '../styles/themeMode'
 import { SITE_DESCRIPTION, SITE_IMAGE, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from './siteMetadata'
+import { structuredData } from './structuredData'
 import { ChildrenProp } from '../types/ChildrenProp'
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -64,6 +65,7 @@ const RootLayout = ({ children }: ChildrenProp) => (
   >
     <body>
       <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Providers>{children}</Providers>
     </body>
   </html>

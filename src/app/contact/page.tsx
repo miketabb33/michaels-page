@@ -1,7 +1,6 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import NavLayout from '../../components/layouts/NavLayout'
-import ProfileAndContentLayout from '../../components/layouts/ProvileAndContentLayout'
 import ContactSection from '../../components/contact/ContactSection'
 import { pageMetadata } from '../pageMetadata'
 
@@ -13,9 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 const ContactPage = () => (
   <NavLayout>
-    <ProfileAndContentLayout>
-      <ContactSection />
-    </ProfileAndContentLayout>
+    <ContactSection />
   </NavLayout>
 )
 

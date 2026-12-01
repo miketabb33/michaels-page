@@ -4,6 +4,7 @@ import React from 'react'
 import styled, { css } from 'styled-components'
 import { tabLandAndUp } from '../../styles/Responsive'
 import { PATH_VALUES } from '../../router/pathValues'
+import RouterLink from '../../router/RouterLink'
 
 const Container = styled.div`
   max-width: 130rem;
@@ -144,8 +145,9 @@ type Project = {
 const projects: Project[] = [
   {
     name: 'TCG Valor',
-    description: 'Full stack app that tracks your Pokemon card collection and monitors market prices in real time.',
-    tags: ['React', 'TypeScript', 'Node.js', 'Postgres'],
+    description:
+      'A web app and iOS app that track your Pokemon card collection and monitor market prices in real time.',
+    tags: ['React', 'TypeScript', 'Swift', 'Node.js', 'Postgres'],
     href: PATH_VALUES.myTradingCardWorth,
   },
   {
@@ -176,6 +178,24 @@ const projects: Project[] = [
   },
 ]
 
+const Footer = styled.div`
+  margin-top: 4rem;
+  text-align: center;
+`
+
+const BookshelfLink = styled(RouterLink)`
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1.4rem;
+  color: ${({ theme }) => theme.color.text};
+  opacity: 0.55;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    opacity: 1;
+  }
+`
+
 const Projects = () => (
   <Container>
     <Header>
@@ -204,6 +224,9 @@ const Projects = () => (
         </Card>
       ))}
     </Grid>
+    <Footer>
+      <BookshelfLink linkTo={PATH_VALUES.recommendedBooks}>A few books I&apos;d recommend →</BookshelfLink>
+    </Footer>
   </Container>
 )
 

@@ -6,7 +6,7 @@ import { pageMetadata } from '../pageMetadata'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Projects',
-  description: 'Projects built by Michael Tabb — professional work, side projects, and games.',
+  description: 'Projects built by Michael Tabb: professional work, side projects, and games.',
   path: '/projects',
 })
 

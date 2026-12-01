@@ -6,11 +6,8 @@ const fadeUp = keyframes`
   to   { opacity: 1; transform: translateY(0); }
 `
 
-const Wrap = styled.section`
-  padding: 4rem 3rem;
-`
-
 const Card = styled.div`
+  height: 100%;
   background: ${({ theme }) => theme.color.surface};
   border: 1px solid ${({ theme }) => theme.color.secondaryDark};
   border-radius: 1.4rem;
@@ -75,25 +72,23 @@ const ClientRole = styled.span`
 `
 
 const HomeTestimonial = () => (
-  <Wrap>
-    <Card>
-      <TopRow>
-        <Eyebrow>Client Testimonial</Eyebrow>
-      </TopRow>
-      <QuoteText>
-        Working with Michael was an absolute pleasure. He was quick, thorough, and professional throughout the entire
-        process and brought great ideas to the table while staying true to our vision for the site. He explained
-        everything clearly, making the whole experience seamless. Since launching, we&apos;ve received so much positive
-        feedback on the site. We couldn&apos;t be happier and would highly recommend him to anyone looking for a
-        talented web developer!
-      </QuoteText>
-      <Attribution>
-        <Dot />
-        <ClientName>Buttonwoods Museum</ClientName>
-        <ClientRole>· Web Design Client</ClientRole>
-      </Attribution>
-    </Card>
-  </Wrap>
+  <Card>
+    <TopRow>
+      <Eyebrow>Client Testimonial</Eyebrow>
+    </TopRow>
+    <QuoteText>
+      Working with Michael was an absolute pleasure. He was quick, thorough, and professional throughout the entire
+      process and brought great ideas to the table while staying true to our vision for the site. He explained
+      everything clearly, making the whole experience seamless. Since launching, we&apos;ve received so much positive
+      feedback on the site. We couldn&apos;t be happier and would highly recommend him to anyone looking for a talented
+      web developer!
+    </QuoteText>
+    <Attribution>
+      <Dot />
+      <ClientName>Buttonwoods Museum</ClientName>
+      <ClientRole>· Web Design Client</ClientRole>
+    </Attribution>
+  </Card>
 )
 
 export default HomeTestimonial

@@ -1,24 +1,25 @@
-export const SITE_URL = 'https://michael-tabb.com'
+export const SITE_URL = 'https://tabblabs.com'
 
 export const SITE_NAME = 'Michael Tabb'
 
-export const SITE_TITLE = 'Michael Tabb | Senior Software Engineer'
+export const SITE_TITLE = 'Michael Tabb | Freelance Software Engineer'
 
 export const SITE_DESCRIPTION =
-  'Senior Software Engineer based in Boston, MA. I build software with AI-driven iteration — shipping faster across Rails, Vue, React, TypeScript, and more.'
+  'Freelance software engineer based in Southern NH. I design, build, and ship reliable production software for founders and small teams: hourly billing, upfront estimates, regular check-ins.'
 
 export const SITE_IMAGE = '/images/portrait.jpeg'
 
 export const SITE_KEYWORDS = [
   'Michael Tabb',
-  'Software Engineer',
-  'Boston',
+  'Tabb Labs',
+  'Freelance Software Engineer',
+  'Software Consultant',
+  'New Hampshire',
   'React',
   'TypeScript',
   'Rails',
   'Vue',
   'Swift',
   'C#',
-  'AI-driven development',
   'software consulting',
 ]

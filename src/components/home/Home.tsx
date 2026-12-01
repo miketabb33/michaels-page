@@ -5,12 +5,15 @@ import { ArticleMeta, sortArticlesByNewest } from '../../network/articleClient'
 import ArticlesList from '../article/ArticlesList'
 import styled from 'styled-components'
 import HomeHero from './HomeHero'
-import HomeTestimonial from './HomeTestimonial'
+import HomeIntro from './HomeIntro'
+import HomeHowIWork from './HomeHowIWork'
+import HomeProof from './HomeProof'
+import HomeCta from './HomeCta'
 
 const PageWrap = styled.div`
   max-width: 130rem;
   margin: 0 auto;
-  padding-bottom: 8rem;
+  padding-bottom: 6rem;
 `
 
 const Divider = styled.div`
@@ -19,11 +22,12 @@ const Divider = styled.div`
   margin: 0 3rem;
 `
 
-const ArticlesHeader = styled.div`
-  padding: 3.6rem 3rem 2.4rem;
-  display: flex;
-  align-items: baseline;
-  gap: 1.4rem;
+const WritingSection = styled.div`
+  padding: 2rem 3rem 4rem;
+`
+
+const WritingHeader = styled.div`
+  padding-bottom: 1.6rem;
 `
 
 const Eyebrow = styled.span`
@@ -33,15 +37,7 @@ const Eyebrow = styled.span`
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: ${({ theme }) => theme.color.accent};
-`
-
-const SectionTitle = styled.h2`
-  font-family: var(--font-bricolage), sans-serif;
-  font-size: 2.8rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: ${({ theme }) => theme.color.text};
-  margin: 0;
+  opacity: 0.7;
 `
 
 type HomeProps = {
@@ -53,13 +49,23 @@ const Home = ({ articles }: HomeProps) => {
     <PageWrap>
       <HomeHero />
       <Divider />
-      <HomeTestimonial />
+      <HomeIntro />
       <Divider />
-      <ArticlesHeader>
-        <Eyebrow>Writing</Eyebrow>
-        <SectionTitle>Articles</SectionTitle>
-      </ArticlesHeader>
-      <ArticlesList articles={sortArticlesByNewest(articles)} />
+      <HomeHowIWork />
+      <Divider />
+      <HomeProof />
+      <HomeCta />
+      {articles.length > 0 && (
+        <>
+          <Divider />
+          <WritingSection>
+            <WritingHeader>
+              <Eyebrow>A few things I&apos;ve written</Eyebrow>
+            </WritingHeader>
+            <ArticlesList articles={sortArticlesByNewest(articles)} />
+          </WritingSection>
+        </>
+      )}
     </PageWrap>
   )
 }

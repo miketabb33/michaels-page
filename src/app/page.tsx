@@ -6,9 +6,9 @@ import { loadArticleManifest } from './articleManifest'
 import { pageMetadata } from './pageMetadata'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Home',
+  title: 'Freelance Software Engineer',
   description:
-    'Michael Tabb — Senior Software Engineer based in Boston, MA. Building software with AI-driven iteration. Writing about engineering, productivity, and craft.',
+    'Michael Tabb, freelance software engineer based in Southern NH. Reliable production software, built fast, for founders and small teams.',
   path: '/',
 })
 

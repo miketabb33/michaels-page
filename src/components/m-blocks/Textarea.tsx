@@ -6,10 +6,25 @@ import styled from 'styled-components'
 const TextareaWrapper = styled.textarea`
   width: 100%;
   padding: ${({ theme }) => theme.spacing.small} ${({ theme }) => theme.spacing.medium};
-  border-radius: ${({ theme }) => theme.spacing.medium};
-  border: 1px solid ${({ theme }) => theme.staticColor.gray_300};
-  font-family: inherit;
+  border-radius: 0.8rem;
+  border: 1px solid ${({ theme }) => theme.color.secondaryDark};
+  background: ${({ theme }) => theme.color.splash};
+  color: ${({ theme }) => theme.color.text};
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.5;
   resize: vertical;
+  transition: border-color 0.15s;
+
+  &::placeholder {
+    color: ${({ theme }) => theme.color.text};
+    opacity: 0.4;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: ${({ theme }) => theme.color.primary};
+  }
 `
 
 export type ExternalTextareaProps = {
