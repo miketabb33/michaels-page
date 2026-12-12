@@ -5,6 +5,20 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: ./out
     pullRequestPreviewsEnabled: true
+    routes:
+      # Retired pages: send old links and search results home
+      - type: redirect
+        source: /about-me
+        destination: /
+      - type: redirect
+        source: /about-me/*
+        destination: /
+      - type: redirect
+        source: /landing
+        destination: /
+      - type: redirect
+        source: /landing/*
+        destination: /
     envVars:
       - key: NEXT_PUBLIC_SITE_ENV
         value: production
