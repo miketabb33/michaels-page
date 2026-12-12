@@ -11,12 +11,13 @@ import ContactForm from './ContactForm'
 const Section = styled.section`
   max-width: 110rem;
   margin: 0 auto;
-  padding: 6rem 3rem 10rem;
+  padding: 3.2rem 3rem 8rem;
   display: flex;
   flex-direction: column;
   gap: 4rem;
 
   ${tabLandAndUp(css`
+    padding: 4.8rem 3rem 10rem;
     flex-direction: row;
     align-items: flex-start;
     gap: 6rem;

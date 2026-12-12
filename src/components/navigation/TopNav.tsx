@@ -6,7 +6,7 @@ import { CALENDLY_URL } from '../../config/externalLinks'
 import LogoLink from './LogoLink'
 import NavigationMenu from './navigation-menu/NavigationMenu'
 import { useNavigationTheme } from './useNavigationTheme'
-import Popup, { usePopup } from '../Popup'
+import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from './MobileMenu'
 
 export const TOP_NAV_HEIGHT = '6rem'
 
@@ -109,77 +109,33 @@ const MobileBookCallButton = styled.a`
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0.6rem 1.6rem 0.2rem;
+  min-height: 5.2rem;
   font-family: var(--font-dm-sans), sans-serif;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   font-weight: 500;
-  padding: 0.8rem 1.6rem;
   background: ${({ theme }) => theme.color.primary};
   color: ${({ theme }) => theme.color.splash};
-  border-radius: 0.8rem;
+  border-radius: 10rem;
   text-decoration: none;
-`
-
-const MobileMenuBtn = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 1px solid ${({ theme }) => theme.color.secondaryDark};
-  color: ${({ theme }) => theme.color.text};
-  border-radius: 0.6rem;
-  height: 3.4rem;
-  padding: 0 1.4rem;
-  font-family: var(--font-dm-sans), sans-serif;
-  font-size: 1.3rem;
-  font-weight: 400;
-  cursor: pointer;
-  opacity: 0.65;
-  transition: all 0.15s;
-  white-space: nowrap;
-
-  &:hover {
-    opacity: 1;
-    background: ${({ theme }) => theme.color.hover};
-  }
-
-  ${tabLandAndUp(css`
-    display: none;
-  `)}
-`
-
-const MobileMenuDropdown = styled.ul`
-  position: absolute;
-  right: 1.6rem;
-  top: calc(${TOP_NAV_HEIGHT} - 0.4rem);
-  background: ${({ theme }) => theme.color.splash};
-  border: 1px solid ${({ theme }) => theme.color.secondaryDark};
-  border-radius: 1.2rem;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  min-width: 18rem;
-  padding: 0.6rem 0;
-  z-index: 200;
 `
 
 const MobileThemeRow = styled.button`
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.8rem;
-  width: 100%;
-  padding: 0.8rem 1.6rem 0.6rem;
-  border: none;
-  border-top: 1px solid ${({ theme }) => theme.color.secondaryDark};
-  margin-top: 0.4rem;
+  min-height: 4.8rem;
+  border: 1px solid ${({ theme }) => theme.color.secondaryDark};
+  border-radius: 10rem;
   background: transparent;
   font-family: var(--font-dm-sans), sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   color: ${({ theme }) => theme.color.text};
-  opacity: 0.35;
   cursor: pointer;
-  text-align: left;
 
-  &:hover {
-    opacity: 0.6;
+  svg {
+    width: 1.8rem;
+    height: 1.8rem;
   }
 `
 
@@ -239,53 +195,58 @@ type TopNavProps = {
 
 const TopNav = ({ navConfig }: TopNavProps) => {
   const { toggleTheme } = useNavigationTheme()
-  const popup = usePopup()
+  const menu = useMobileMenu()
 
   return (
-    <NavContainer>
-      <NavInner>
-        <LogoLink />
-        <DesktopLinks>
-          <NavigationMenu navConfig={navConfig} />
-        </DesktopLinks>
-        <NavActions>
-          <BookCallButton href={CALENDLY_URL} target="_blank" rel="noreferrer">
-            Book a Call
-          </BookCallButton>
-          <DesktopThemeBtn>
-            <ThemeIconBtn onClick={toggleTheme} aria-label="Toggle theme">
+    <>
+      <NavContainer>
+        <NavInner>
+          <LogoLink />
+          <DesktopLinks>
+            <NavigationMenu navConfig={navConfig} />
+          </DesktopLinks>
+          <NavActions>
+            <BookCallButton href={CALENDLY_URL} target="_blank" rel="noreferrer">
+              Book a Call
+            </BookCallButton>
+            <DesktopThemeBtn>
+              <ThemeIconBtn onClick={toggleTheme} aria-label="Toggle theme">
+                <ShowInDarkTheme>
+                  <SunIcon />
+                </ShowInDarkTheme>
+                <ShowInLightTheme>
+                  <MoonIcon />
+                </ShowInLightTheme>
+              </ThemeIconBtn>
+            </DesktopThemeBtn>
+            <MobileMenuButton isOpen={menu.isOpen} onClick={menu.toggle} buttonRef={menu.buttonRef} />
+          </NavActions>
+        </NavInner>
+      </NavContainer>
+      <MobileMenuPanel
+        isOpen={menu.isOpen}
+        onClose={menu.close}
+        navConfig={navConfig}
+        top={TOP_NAV_HEIGHT}
+        footer={
+          <>
+            <MobileBookCallButton href={CALENDLY_URL} target="_blank" rel="noreferrer" onClick={menu.close}>
+              Book a free call
+            </MobileBookCallButton>
+            <MobileThemeRow onClick={toggleTheme}>
               <ShowInDarkTheme>
                 <SunIcon />
+                Switch to light mode
               </ShowInDarkTheme>
               <ShowInLightTheme>
                 <MoonIcon />
+                Switch to dark mode
               </ShowInLightTheme>
-            </ThemeIconBtn>
-          </DesktopThemeBtn>
-          <MobileMenuBtn onClick={popup.click}>Menu</MobileMenuBtn>
-        </NavActions>
-      </NavInner>
-      <Popup {...popup.bind}>
-        <MobileMenuDropdown>
-          <NavigationMenu navConfig={navConfig} />
-          <MobileBookCallButton href={CALENDLY_URL} target="_blank" rel="noreferrer">
-            Book a Call
-          </MobileBookCallButton>
-          <MobileThemeRow onClick={toggleTheme} aria-label="Toggle theme">
-            <ThemeIconBtn as="span">
-              <ShowInDarkTheme>
-                <SunIcon />
-              </ShowInDarkTheme>
-              <ShowInLightTheme>
-                <MoonIcon />
-              </ShowInLightTheme>
-            </ThemeIconBtn>
-            <ShowInDarkTheme>Light mode</ShowInDarkTheme>
-            <ShowInLightTheme>Dark mode</ShowInLightTheme>
-          </MobileThemeRow>
-        </MobileMenuDropdown>
-      </Popup>
-    </NavContainer>
+            </MobileThemeRow>
+          </>
+        }
+      />
+    </>
   )
 }
 

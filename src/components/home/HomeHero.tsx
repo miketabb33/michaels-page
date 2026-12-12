@@ -1,17 +1,22 @@
 import React from 'react'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
+import { tabLandAndUp } from '../../styles/Responsive'
 import RouterLink from '../../router/RouterLink'
 import { PATH_VALUES } from '../../router/pathValues'
 import { CALENDLY_URL } from '../../config/externalLinks'
 
 const HeroSection = styled.section`
-  padding: 7rem 3rem 5rem;
+  padding: 3.2rem 3rem 4rem;
   max-width: 130rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2rem;
+
+  ${tabLandAndUp(css`
+    padding: 4.8rem 3rem 5rem;
+  `)}
 `
 
 const Eyebrow = styled.span`

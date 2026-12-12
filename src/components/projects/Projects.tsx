@@ -9,7 +9,11 @@ import RouterLink from '../../router/RouterLink'
 const Container = styled.div`
   max-width: 130rem;
   margin: 0 auto;
-  padding: 5rem 3rem 10rem;
+  padding: 3.2rem 3rem 8rem;
+
+  ${tabLandAndUp(css`
+    padding: 4.8rem 3rem 10rem;
+  `)}
 `
 
 const Header = styled.div`
